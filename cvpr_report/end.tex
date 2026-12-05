@@ -1,0 +1,15 @@
+\section{Limitations and Future Work}\label{sec:limits}
+
+\textbf{Motion-based attribution failed.} The far player's small bounding box jitters among background people, so displacement accumulated falsely---one rally assigned 38 consecutive hits to one side, impossible in singles. We fell back to the visually grounded stance rule and state this explicitly rather than hiding it in the numbers.
+
+\textbf{Hand labels are biased.} Hand could be judged for 78 of the 86 active strokes, and all 78 came back forehand. This is a labeling bias of the MLLM at side-camera distance, not a real playing trait; we report it as a limitation rather than a finding.
+
+\textbf{One video, one session.} Thresholds were tuned on this video's 90\,s dev split; transfer to other courts, camera angles, or lighting is unverified.
+
+\textbf{Precision ceiling.} Out-of-rally noise still caps precision at 0.525 at the recall-first operating point, and landing-zone analysis requires a shuttle model (e.g., TrackNetV3~\cite{tracknet}) and is left to future work.
+
+\textbf{Future work.} (1)~Role-aware tracking or jersey-color embeddings to stabilize player identity, then re-run motion attribution; (2)~pose-based attribution with skeleton keypoints instead of box displacement; (3)~court calibration for landing zones, enabling tactics analysis; (4)~validation across more sessions and players with a larger ground truth; (5)~per-stage acceleration toward real-time feedback.
+
+\section{Conclusion}\label{sec:conclusion}
+
+We present a four-module badminton review pipeline and measure it end to end on the mid-term protocol. Dual-threshold filtering plus rally gating lift F1 from 0.563 to 0.646 and recall from 0.667 to 0.842 on identical ground truth; an ablation study shows motion is the dominant feature while audio secures recall. MLLM keyframe annotation scales to the full video (307/307 shots labeled), and the resulting five-section Chinese review report turns labels into player-facing feedback whose every claim is replayable via shot IDs.

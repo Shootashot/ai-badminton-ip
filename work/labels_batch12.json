@@ -1,0 +1,22 @@
+[
+  {"shot_id": "R012_S005", "t": 420.462, "player": "near", "shot_type": "transition_or_reset", "stance": "transition", "hand": "unknown", "note": "mid-court racket in front, slight motion"},
+  {"shot_id": "R012_S006", "t": 422.299, "player": "near", "shot_type": "defense_low", "stance": "active", "hand": "forehand", "note": "wide low stance moving right"},
+  {"shot_id": "R012_S007", "t": 422.984, "player": "near", "shot_type": "defense_low", "stance": "active", "hand": "forehand", "note": "low wide stance, racket low"},
+  {"shot_id": "R012_S008", "t": 423.878, "player": "near", "shot_type": "transition_or_reset", "stance": "transition", "hand": "unknown", "note": "mid-court racket in front"},
+  {"shot_id": "R012_S009", "t": 424.319, "player": "near", "shot_type": "defense_low", "stance": "active", "hand": "forehand", "note": "low left lunge, bent forward"},
+  {"shot_id": "R012_S010", "t": 424.946, "player": "near", "shot_type": "defense_low", "stance": "active", "hand": "forehand", "note": "wide low right lunge, racket extended"},
+  {"shot_id": "R012_S011", "t": 425.782, "player": "near", "shot_type": "defense_low", "stance": "active", "hand": "forehand", "note": "low wide stance, racket low"},
+  {"shot_id": "R012_S012", "t": 427.221, "player": "near", "shot_type": "transition_or_reset", "stance": "transition", "hand": "unknown", "note": "walking mid-court"},
+  {"shot_id": "R012_S013", "t": 429.450, "player": "near", "shot_type": "overhead_clear", "stance": "active", "hand": "forehand", "note": "racket raised overhead"},
+  {"shot_id": "R012_S014", "t": 430.716, "player": "near", "shot_type": "transition_or_reset", "stance": "transition", "hand": "unknown", "note": "mid-court racket in front, far player low"},
+  {"shot_id": "R012_S015", "t": 432.713, "player": "near", "shot_type": "transition_or_reset", "stance": "transition", "hand": "unknown", "note": "standing mid-court"},
+  {"shot_id": "R012_S016", "t": 434.512, "player": "near", "shot_type": "transition_or_reset", "stance": "transition", "hand": "unknown", "note": "standing near net"},
+  {"shot_id": "R012_S017", "t": 436.231, "player": "near", "shot_type": "transition_or_reset", "stance": "transition", "hand": "unknown", "note": "near net racket in front"},
+  {"shot_id": "R012_S018", "t": 436.895, "player": "near", "shot_type": "net", "stance": "active", "hand": "forehand", "note": "at net, racket front waist height"},
+  {"shot_id": "R012_S019", "t": 437.113, "player": "near", "shot_type": "net", "stance": "active", "hand": "forehand", "note": "at net racket in front"},
+  {"shot_id": "R012_S020", "t": 438.274, "player": "near", "shot_type": "transition_or_reset", "stance": "transition", "hand": "unknown", "note": "standing near net"},
+  {"shot_id": "R012_S021", "t": 439.063, "player": "near", "shot_type": "transition_or_reset", "stance": "transition", "hand": "unknown", "note": "walking mid-court"},
+  {"shot_id": "R012_S022", "t": 439.714, "player": "near", "shot_type": "transition_or_reset", "stance": "transition", "hand": "unknown", "note": "walking toward camera, rally over"},
+  {"shot_id": "R013_S001", "t": 444.938, "player": "near", "shot_type": "transition_or_reset", "stance": "transition", "hand": "unknown", "note": "walking toward camera smiling, session end"},
+  {"shot_id": "R013_S002", "t": 447.446, "player": "near", "shot_type": "transition_or_reset", "stance": "transition", "hand": "unknown", "note": "close-up walking with racket, session end"}
+]

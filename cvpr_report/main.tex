@@ -1,0 +1,36 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[final]{cvpr}
+\usepackage{times}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage[pagebackref,breaklinks,colorlinks]{hyperref}
+
+\def\confName{MSBD6910}
+\def\confYear{2026}
+
+\title{AI-Based Badminton Video Understanding and Amateur Rally Review System}
+
+\author{Zheng Yige\\
+Hong Kong University of Science and Technology\\
+{\tt\small 21313711 \quad yzhengeh@connect.ust.hk}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This independent project presents an AI-based review system for amateur badminton singles recorded by a single fixed side-view camera. The system turns raw practice footage into a structured rally log and a player-focused review report through a four-module pipeline: \textbf{M1} detects hit candidates by fusing audio onset strength with YOLOv11-based player motion spikes; \textbf{M2} applies dual-threshold filtering and rally gating; \textbf{M3} generates per-shot evidence keyframe sheets for MLLM pre-labeling of shot type, stance and hand; and \textbf{M4} aggregates labeled shots into statistics and a Chinese review report with a complete shot-ID evidence chain. Guided by the mid-term error analysis, which identified missing rally gating as the dominant error source (20 of 21 false positives), the final-phase detector adds dual-threshold filtering and rally gating. On a 38-hit ground truth with $\pm$12-frame tolerance, it improves F1 from 0.563 (mid-term baseline) to 0.646, and recall from 0.667 to 0.842, while an ablation study isolates the contribution of each feature modality. Applied to the full 450-second video, the system segments 13 rallies, retains 307 hit candidates, and labels all of them (307/307) with an MLLM workflow. A stance-based attribution rule identifies 86 shots of the near player and reveals a defense-heavy shot profile (48.8\% low defense). All intermediate artifacts are small, auditable files, so every number in the report can be traced back to a keyframe and a video timestamp.
+\end{abstract}
+
+\input{intro_related}
+\input{method}
+\input{experiments}
+\input{end}
+
+{\small
+\bibliographystyle{ieeenat_fullname}
+\bibliography{ref}
+}
+
+\end{document}

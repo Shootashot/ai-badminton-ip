@@ -1,0 +1,82 @@
+pageType: content
+background:
+  type: solid
+  color: "$bg"
+elements:
+  - elementId: kicker
+    elementType: text
+    bounds: [60, 26, 400, 14]
+    content: {style: "$kicker", wrap: false, text: "01 · PROBLEM & OBJECTIVES"}
+  - elementId: title
+    elementType: text
+    bounds: [60, 44, 820, 34]
+    content:
+      style: "$title"
+      wrap: false
+      text: Amateur players have no coach — video can fill the gap
+  - elementId: rule
+    elementType: line
+    bounds: [60, 84, 840, 2]
+    viewBox: [840, 2]
+    points: "0,1 840,1"
+    border: {style: solid, width: 1, color: "$line"}
+  - elementId: problem-label
+    elementType: text
+    bounds: [60, 104, 420, 18]
+    content:
+      fontSize: 11
+      bold: true
+      color: "$accent"
+      wrap: false
+      text: THE GAP
+  - elementId: problem-text
+    elementType: text
+    bounds: [60, 128, 430, 240]
+    content:
+      style: "$body"
+      text: |
+        <p>Amateur badminton players record their games but get <strong>no structured feedback</strong>: watching 8 minutes of footage to find your own shots is tedious, and subjective memory is unreliable.</p>
+        <p style="margin-top:12px">Existing tools target professional broadcasts with multi-camera setups and manual annotation. A single fixed side camera on amateur footage brings <strong>heavy noise</strong>: warm-up swings, between-rally resets and background motion dominate naive detection.</p>
+  - elementId: obj-label
+    elementType: text
+    bounds: [530, 104, 370, 18]
+    content:
+      fontSize: 11
+      bold: true
+      color: "$primary"
+      wrap: false
+      text: PROJECT GOALS
+  - elementId: obj-text
+    elementType: text
+    bounds: [530, 128, 370, 240]
+    content:
+      style: "$body"
+      text: |
+        <p><strong>1 · Detect</strong> — find hit frames in noisy amateur video with a measurable operating point (M1–M2)</p>
+        <p style="margin-top:10px"><strong>2 · Structure</strong> — segment rallies and filter out-of-rally noise (M2)</p>
+        <p style="margin-top:10px"><strong>3 · Understand</strong> — annotate shot type, stance and hand with an MLLM on evidence keyframes (M3)</p>
+        <p style="margin-top:10px"><strong>4 · Report</strong> — aggregate statistics and emit a Chinese review report for the player (M4)</p>
+  - elementId: scope-rule
+    elementType: line
+    bounds: [60, 396, 840, 2]
+    viewBox: [840, 2]
+    points: "0,1 840,1"
+    border: {style: solid, width: 1, color: "$line"}
+  - elementId: scope
+    elementType: text
+    bounds: [60, 412, 840, 60]
+    content:
+      fontSize: 12
+      color: "$muted"
+      lineHeight: 1.5
+      text: |
+        <p><strong>Scope & data</strong> — self-collected indoor singles-practice video, 450 s, 59.96 fps, fixed side camera; first 90 s used as dev/test split.</p>
+        <p>Ground truth: 38 hits on the 90 s preview, verified by replaying every candidate keyframe; evaluation tolerance ±12 frames (≈±0.2 s).</p>
+  - elementId: footer
+    elementType: text
+    bounds: [60, 512, 400, 14]
+    content: {fontSize: 9, color: "$muted", wrap: false, text: "Independent Project · Final Defense"}
+  - elementId: pagenum
+    elementType: text
+    bounds: [880, 512, 20, 14]
+    content: {fontSize: 9, color: "$muted", align: [right, top], wrap: false, text: "02"}

@@ -1,0 +1,64 @@
+pageType: cover
+background:
+  type: solid
+  color: "$bg"
+elements:
+  - elementId: hero
+    elementType: image
+    bounds: [0, 396, 960, 144]
+    src: media/kf_attack.jpg
+    fit: {mode: cover}
+  - elementId: hero-shade
+    elementType: shape
+    bounds: [0, 396, 960, 144]
+    shapeName: rect
+    fill: {type: solid, color: "#23272E66"}
+  - elementId: accent-bar
+    elementType: shape
+    bounds: [60, 148, 10, 84]
+    shapeName: rect
+    fill: {type: solid, color: "$primary"}
+  - elementId: kicker
+    elementType: text
+    bounds: [88, 108, 700, 20]
+    content:
+      style: "$kicker"
+      wrap: false
+      text: MSBD6910 INDEPENDENT PROJECT · FINAL DEFENSE
+  - elementId: title
+    elementType: text
+    bounds: [88, 140, 800, 96]
+    content:
+      fontSize: 40
+      bold: true
+      color: "$ink"
+      lineHeight: 1.25
+      text: |
+        <p>Badminton Video Understanding</p>
+        <p>for Amateur Game Review</p>
+  - elementId: subtitle
+    elementType: text
+    bounds: [88, 248, 760, 24]
+    content:
+      fontSize: 15
+      color: "$muted"
+      wrap: false
+      text: From a single-camera perception pipeline to a full-court review of a 450 s singles game
+  - elementId: meta
+    elementType: text
+    bounds: [88, 306, 700, 60]
+    content:
+      fontSize: 13
+      color: "$ink"
+      lineHeight: 1.6
+      text: |
+        <p><strong>ZHENG Yige</strong> · 21313711 · yzhengeh@connect.ust.hk</p>
+        <p><span style="color:$muted">MSBD6910 Independent Project · December 2026</span></p>
+  - elementId: hero-note
+    elementType: text
+    bounds: [60, 500, 840, 16]
+    content:
+      fontSize: 9
+      color: "$white"
+      wrap: false
+      text: "R011_S031 · overhead_attack · evidence keyframe extracted by the pipeline (t≈404 s)"

@@ -1,0 +1,35 @@
+pageType: content
+background:
+  type: solid
+  color: "$bg"
+elements:
+  - elementId: kicker
+    elementType: text
+    bounds: [60, 26, 400, 14]
+    content: {style: "$kicker", wrap: false, text: "02 · SYSTEM OVERVIEW"}
+  - elementId: title
+    elementType: text
+    bounds: [60, 44, 820, 34]
+    content:
+      style: "$title"
+      wrap: false
+      text: A four-module pipeline, measured end to end
+  - elementId: rule
+    elementType: line
+    bounds: [60, 84, 840, 2]
+    viewBox: [840, 2]
+    points: "0,1 840,1"
+    border: {style: solid, width: 1, color: "$line"}
+  - elementId: pipeline-img
+    elementType: image
+    bounds: [120, 98, 720, 417]
+    src: media/fig_pipeline.png
+    fit: {mode: contain}
+  - elementId: caption
+    elementType: text
+    bounds: [60, 518, 700, 14]
+    content: {fontSize: 9, color: "$muted", wrap: false, text: "Fig. 1 — Pipeline: M1 perception → M2 hit scoring, thresholding and rally gating → M3 MLLM keyframe annotation → M4 statistics and review report."}
+  - elementId: pagenum
+    elementType: text
+    bounds: [880, 512, 20, 14]
+    content: {fontSize: 9, color: "$muted", align: [right, top], wrap: false, text: "03"}

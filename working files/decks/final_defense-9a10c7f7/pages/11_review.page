@@ -1,0 +1,101 @@
+pageType: content
+background:
+  type: solid
+  color: "$bg"
+elements:
+  - elementId: kicker
+    elementType: text
+    bounds: [60, 26, 400, 14]
+    content: {style: "$kicker", wrap: false, text: "08 · REVIEW REPORT (M4)"}
+  - elementId: title
+    elementType: text
+    bounds: [60, 44, 820, 34]
+    content:
+      style: "$title"
+      wrap: false
+      text: From labels to a five-section Chinese review report
+  - elementId: rule
+    elementType: line
+    bounds: [60, 84, 840, 2]
+    viewBox: [840, 2]
+    points: "0,1 840,1"
+    border: {style: solid, width: 1, color: "$line"}
+  - elementId: sec-label
+    elementType: text
+    bounds: [60, 106, 400, 16]
+    content: {fontSize: 11, bold: true, color: "$primary", wrap: false, text: "REPORT STRUCTURE (review_report.md)"}
+  - elementId: sec-text
+    elementType: text
+    bounds: [60, 134, 420, 220]
+    content:
+      style: "$body"
+      text: |
+        <p><strong>1 · Global summary</strong> — session span, shot counts, tempo</p>
+        <p style="margin-top:8px"><strong>2 · Key issues</strong> — defense-heavy profile, low overhead share</p>
+        <p style="margin-top:8px"><strong>3 · Typical rallies</strong> — R010 / R011 intensity peaks</p>
+        <p style="margin-top:8px"><strong>4 · Improvement advice</strong> — derived from the numbers</p>
+        <p style="margin-top:8px"><strong>5 · Appendix</strong> — evidence chain: shot ID → keyframe → video timestamp</p>
+  - elementId: sec-note
+    elementType: text
+    bounds: [60, 372, 420, 80]
+    content:
+      fontSize: 12
+      color: "$muted"
+      lineHeight: 1.45
+      text: |
+        <p>Each claim in the report carries shot IDs that can be replayed in the original video — the report is verifiable, not just plausible-sounding.</p>
+  - elementId: sep
+    elementType: line
+    bounds: [506, 106, 2, 350]
+    viewBox: [2, 350]
+    points: "1,0 1,350"
+    border: {style: solid, width: 2.5, color: "$primary"}
+  - elementId: rally-label
+    elementType: text
+    bounds: [540, 106, 360, 16]
+    content: {fontSize: 11, bold: true, color: "$accent", wrap: false, text: "LONGEST RALLIES (of 13 segments)"}
+  - elementId: rally-table
+    elementType: table
+    bounds: [540, 134, 360, 160]
+    columnWidths: [0.18, 0.24, 0.28, 0.3]
+    rowHeights: [0.2, 0.2, 0.2, 0.2, 0.2]
+    style: "$default"
+    rows:
+      - - {text: "rally", fontSize: 10}
+        - {text: "shots", fontSize: 10}
+        - {text: "your active", fontSize: 10}
+        - {text: "duration", fontSize: 10}
+      - - {text: "R010", fontSize: 10, bold: true, color: "$primary"}
+        - {text: "70", fontSize: 10}
+        - {text: "17", fontSize: 10}
+        - {text: "83.3 s", fontSize: 10}
+      - - {text: "R011", fontSize: 10, bold: true, color: "$primary"}
+        - {text: "40", fontSize: 10}
+        - {text: "23", fontSize: 10}
+        - {text: "41.7 s", fontSize: 10}
+      - - {text: "R003", fontSize: 10}
+        - {text: "31", fontSize: 10}
+        - {text: "8", fontSize: 10}
+        - {text: "37.2 s", fontSize: 10}
+      - - {text: "R004", fontSize: 10}
+        - {text: "38", fontSize: 10}
+        - {text: "4", fontSize: 10}
+        - {text: "33.6 s", fontSize: 10}
+  - elementId: demo-note
+    elementType: text
+    bounds: [540, 316, 360, 130]
+    content:
+      fontSize: 12
+      color: "$ink"
+      lineHeight: 1.45
+      text: |
+        <p><strong>Demo material</strong> — an annotated 90 s overlay clip (demo_90s.mp4) renders detections on the original footage and was produced at the precision-first operating point for clean visuals.</p>
+        <p style="margin-top:8px"><span style="color:$muted">All heavy stages ran on a rented RTX 5090; labeling and aggregation ran locally.</span></p>
+  - elementId: footer
+    elementType: text
+    bounds: [60, 512, 400, 14]
+    content: {fontSize: 9, color: "$muted", wrap: false, text: "Independent Project · Final Defense"}
+  - elementId: pagenum
+    elementType: text
+    bounds: [880, 512, 20, 14]
+    content: {fontSize: 9, color: "$muted", align: [right, top], wrap: false, text: "11"}

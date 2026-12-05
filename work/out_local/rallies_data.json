@@ -1,0 +1,80 @@
+[
+  {
+    "rally_id": "R001",
+    "start_sec": 13.303,
+    "end_sec": 33.496,
+    "n_shots": 11
+  },
+  {
+    "rally_id": "R002",
+    "start_sec": 40.808,
+    "end_sec": 57.076,
+    "n_shots": 10
+  },
+  {
+    "rally_id": "R003",
+    "start_sec": 60.962,
+    "end_sec": 100.161,
+    "n_shots": 31
+  },
+  {
+    "rally_id": "R004",
+    "start_sec": 104.337,
+    "end_sec": 139.971,
+    "n_shots": 38
+  },
+  {
+    "rally_id": "R005",
+    "start_sec": 143.893,
+    "end_sec": 146.624,
+    "n_shots": 2
+  },
+  {
+    "rally_id": "R006",
+    "start_sec": 153.273,
+    "end_sec": 168.544,
+    "n_shots": 13
+  },
+  {
+    "rally_id": "R007",
+    "start_sec": 172.244,
+    "end_sec": 204.569,
+    "n_shots": 27
+  },
+  {
+    "rally_id": "R008",
+    "start_sec": 208.072,
+    "end_sec": 246.203,
+    "n_shots": 19
+  },
+  {
+    "rally_id": "R009",
+    "start_sec": 255.906,
+    "end_sec": 275.889,
+    "n_shots": 22
+  },
+  {
+    "rally_id": "R010",
+    "start_sec": 281.262,
+    "end_sec": 366.529,
+    "n_shots": 70
+  },
+  {
+    "rally_id": "R011",
+    "start_sec": 370.45,
+    "end_sec": 414.118,
+    "n_shots": 40
+  },
+  {
+    "rally_id": "R012",
+    "start_sec": 417.145,
+    "end_sec": 440.914,
+    "n_shots": 22
+  },
+  {
+    "rally_id": "R013",
+    "start_sec": 444.138,
+    "end_sec": 448.646,
+    "n_shots": 2
+  }
+]

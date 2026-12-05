@@ -1,0 +1,64 @@
+pageType: content
+background:
+  type: solid
+  color: "$bg"
+elements:
+  - elementId: kicker
+    elementType: text
+    bounds: [60, 26, 400, 14]
+    content: {style: "$kicker", wrap: false, text: "06 · SHOT UNDERSTANDING (M3)"}
+  - elementId: title
+    elementType: text
+    bounds: [60, 44, 820, 34]
+    content:
+      style: "$title"
+      wrap: false
+      text: MLLM annotation on evidence keyframes — 307 / 307 shots labeled
+  - elementId: rule
+    elementType: line
+    bounds: [60, 84, 840, 2]
+    viewBox: [840, 2]
+    points: "0,1 840,1"
+    border: {style: solid, width: 1, color: "$line"}
+  - elementId: img1
+    elementType: image
+    bounds: [60, 108, 620, 116]
+    src: media/kf_attack.jpg
+    fit: {mode: cover}
+  - elementId: cap1
+    elementType: text
+    bounds: [60, 228, 620, 14]
+    content: {fontSize: 9, color: "$muted", wrap: false, text: "R011_S031 · labeled overhead_attack — jumping overhead swing (t≈404 s)"}
+  - elementId: img2
+    elementType: image
+    bounds: [60, 252, 620, 116]
+    src: media/kf_defense.jpg
+    fit: {mode: cover}
+  - elementId: cap2
+    elementType: text
+    bounds: [60, 372, 620, 14]
+    content: {fontSize: 9, color: "$muted", wrap: false, text: "R007_S020 · labeled defense_low — full-stretch low lunge (t≈197 s)"}
+  - elementId: wf-label
+    elementType: text
+    bounds: [720, 108, 180, 16]
+    content: {fontSize: 11, bold: true, color: "$primary", wrap: false, text: "WORKFLOW"}
+  - elementId: wf-text
+    elementType: text
+    bounds: [720, 132, 180, 300]
+    content:
+      fontSize: 12
+      color: "$ink"
+      lineHeight: 1.45
+      text: |
+        <p>Three frames per candidate (t−0.2 s, t, t+0.2 s), tiled into sheets of eight with watermarked shot IDs.</p>
+        <p style="margin-top:8px">MLLM labels <strong>shot type</strong>, <strong>stance</strong> (active / passive / transition) and <strong>hand</strong> (forehand / backhand).</p>
+        <p style="margin-top:8px">12 batches → merged into shots_labeled.jsonl: <strong>307/307 matched</strong>, zero missing, zero duplicates.</p>
+        <p style="margin-top:8px"><span style="color:$muted">Every number in the review report traces back to a keyframe and a video timestamp.</span></p>
+  - elementId: footer
+    elementType: text
+    bounds: [60, 512, 400, 14]
+    content: {fontSize: 9, color: "$muted", wrap: false, text: "Independent Project · Final Defense"}
+  - elementId: pagenum
+    elementType: text
+    bounds: [880, 512, 20, 14]
+    content: {fontSize: 9, color: "$muted", align: [right, top], wrap: false, text: "08"}

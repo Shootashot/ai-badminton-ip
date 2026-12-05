@@ -1,0 +1,65 @@
+pageType: content
+background:
+  type: solid
+  color: "$bg"
+elements:
+  - elementId: kicker
+    elementType: text
+    bounds: [60, 26, 400, 14]
+    content: {style: "$kicker", wrap: false, text: "09 · LIMITATIONS & FUTURE WORK"}
+  - elementId: title
+    elementType: text
+    bounds: [60, 44, 820, 34]
+    content:
+      style: "$title"
+      wrap: false
+      text: What is proven, and what is not yet certain
+  - elementId: rule
+    elementType: line
+    bounds: [60, 84, 840, 2]
+    viewBox: [840, 2]
+    points: "0,1 840,1"
+    border: {style: solid, width: 1, color: "$line"}
+  - elementId: lim-label
+    elementType: text
+    bounds: [60, 106, 400, 16]
+    content: {fontSize: 11, bold: true, color: "$accent", wrap: false, text: "LIMITATIONS — STATED HONESTLY"}
+  - elementId: lim-text
+    elementType: text
+    bounds: [60, 134, 420, 330]
+    content:
+      style: "$body"
+      text: |
+        <p><strong>Motion-based attribution failed.</strong> The far player's small bounding box jitters among background people, so displacement accumulated falsely — one rally assigned 38 consecutive hits to one side, impossible in singles. We fell back to a visually grounded stance rule and say so in the report.</p>
+        <p style="margin-top:10px"><strong>Hand labels are biased.</strong> 78/78 judgeable shots returned forehand — an artifact of side-camera distance, not a trait.</p>
+        <p style="margin-top:10px"><strong>One video, one session.</strong> Thresholds were tuned on its 90 s dev split; transfer to other courts or camera angles is unverified.</p>
+        <p style="margin-top:10px"><strong>Precision ceiling.</strong> Out-of-rally noise still caps precision at 0.525 at the best-F1 point.</p>
+  - elementId: sep
+    elementType: line
+    bounds: [506, 106, 2, 350]
+    viewBox: [2, 350]
+    points: "1,0 1,350"
+    border: {style: solid, width: 2.5, color: "$primary"}
+  - elementId: fut-label
+    elementType: text
+    bounds: [540, 106, 360, 16]
+    content: {fontSize: 11, bold: true, color: "$primary", wrap: false, text: "FUTURE WORK"}
+  - elementId: fut-text
+    elementType: text
+    bounds: [540, 134, 360, 330]
+    content:
+      style: "$body"
+      text: |
+        <p><strong>Robust identity</strong> — role-aware tracking or jersey-color embeddings to stabilize player IDs, then re-run motion attribution.</p>
+        <p style="margin-top:10px"><strong>Pose-based attribution</strong> — skeleton keypoints instead of bbox displacement.</p>
+        <p style="margin-top:10px"><strong>Landing zones</strong> — court calibration to locate shot outcomes, enabling tactics analysis.</p>
+        <p style="margin-top:10px"><strong>More sessions</strong> — validate thresholds across players, courts and lighting; collect a larger ground truth.</p>
+        <p style="margin-top:10px"><strong>Toward real time</strong> — the pipeline is modular and auditable; per-stage acceleration is the next engineering step.</p>
+  - elementId: footer
+    elementType: text
+    bounds: [60, 512, 400, 14]
+    content: {fontSize: 9, color: "$muted", wrap: false, text: "Independent Project · Final Defense"}
+  - elementId: pagenum
+    elementType: text
+    bounds: [880, 512, 20, 14]
+    content: {fontSize: 9, color: "$muted", align: [right, top], wrap: false, text: "12"}

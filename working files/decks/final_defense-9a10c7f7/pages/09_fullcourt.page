@@ -1,0 +1,61 @@
+pageType: content
+background:
+  type: solid
+  color: "$bg"
+elements:
+  - elementId: kicker
+    elementType: text
+    bounds: [60, 26, 400, 14]
+    content: {style: "$kicker", wrap: false, text: "07 · FULL-COURT RUN"}
+  - elementId: title
+    elementType: text
+    bounds: [60, 44, 820, 34]
+    content:
+      style: "$title"
+      wrap: false
+      text: "450 s full video: 307 shots, 13 rally segments"
+  - elementId: rule
+    elementType: line
+    bounds: [60, 84, 840, 2]
+    viewBox: [840, 2]
+    points: "0,1 840,1"
+    border: {style: solid, width: 1, color: "$line"}
+  - elementId: rally-img
+    elementType: image
+    bounds: [60, 104, 640, 320]
+    src: media/fig_rally.png
+    fit: {mode: contain}
+  - elementId: rally-caption
+    elementType: text
+    bounds: [60, 428, 640, 28]
+    content:
+      fontSize: 9
+      color: "$muted"
+      lineHeight: 1.3
+      text: |
+        <p>Fig. 3 — Candidate hits (grey) and your active shots (blue) across the 450 s timeline at the balanced operating point (τs=9.5, τm=10); gaps over 5 s split the 13 rally segments R001–R013.</p>
+  - elementId: stats-label
+    elementType: text
+    bounds: [740, 104, 160, 16]
+    content: {fontSize: 11, bold: true, color: "$primary", wrap: false, text: "KEY NUMBERS"}
+  - elementId: stats-text
+    elementType: text
+    bounds: [740, 132, 160, 330]
+    content:
+      fontSize: 12
+      color: "$ink"
+      lineHeight: 1.45
+      text: |
+        <p><strong>307</strong> candidate hits after thresholds</p>
+        <p style="margin-top:8px"><strong>86</strong> judged as your active shots (28.0%)</p>
+        <p style="margin-top:8px"><strong>13</strong> rally segments, 2–70 shots each (mean 23.6)</p>
+        <p style="margin-top:8px">First hit <strong>14.3 s</strong>, last <strong>447.6 s</strong> — a 7.2 min session</p>
+        <p style="margin-top:8px">Tempo: 42.5 candidates/min; your active shots 11.9/min</p>
+  - elementId: footer
+    elementType: text
+    bounds: [60, 512, 400, 14]
+    content: {fontSize: 9, color: "$muted", wrap: false, text: "Independent Project · Final Defense"}
+  - elementId: pagenum
+    elementType: text
+    bounds: [880, 512, 20, 14]
+    content: {fontSize: 9, color: "$muted", align: [right, top], wrap: false, text: "09"}

@@ -1,0 +1,72 @@
+pageType: content
+background:
+  type: solid
+  color: "$bg"
+elements:
+  - elementId: kicker
+    elementType: text
+    bounds: [60, 26, 400, 14]
+    content: {style: "$kicker", wrap: false, text: "07 · FULL-COURT RUN"}
+  - elementId: title
+    elementType: text
+    bounds: [60, 44, 820, 34]
+    content:
+      style: "$title"
+      wrap: false
+      text: "Your shot profile: nearly half of your shots are low defense"
+  - elementId: rule
+    elementType: line
+    bounds: [60, 84, 840, 2]
+    viewBox: [840, 2]
+    points: "0,1 840,1"
+    border: {style: solid, width: 1, color: "$line"}
+  - elementId: dist-img
+    elementType: image
+    bounds: [60, 104, 520, 297]
+    src: media/fig_shotdist.png
+    fit: {mode: contain}
+  - elementId: dist-caption
+    elementType: text
+    bounds: [60, 406, 520, 28]
+    content:
+      fontSize: 9
+      color: "$muted"
+      lineHeight: 1.3
+      text: |
+        <p>Fig. 4 — Shot-type distribution of your 86 active shots (MLLM labels on evidence keyframes). defense_low dominates at 42 shots (48.8%).</p>
+  - elementId: read-label
+    elementType: text
+    bounds: [620, 104, 280, 16]
+    content: {fontSize: 11, bold: true, color: "$primary", wrap: false, text: "HOW TO READ IT"}
+  - elementId: read-text
+    elementType: text
+    bounds: [620, 132, 280, 200]
+    content:
+      style: "$body"
+      text: |
+        <p><strong>defense_low 48.8%</strong> — you spend almost half your shots under pressure; overhead attack (14) and clear (15) together only 33.7%.</p>
+        <p style="margin-top:10px"><strong>net 14</strong> shots and a single serve round out the profile.</p>
+        <p style="margin-top:10px">Attack clusters late: R010 (17 active shots in 83 s) and R011 (23 in 42 s) are your longest, most intense rallies.</p>
+  - elementId: bias-rule
+    elementType: line
+    bounds: [620, 368, 280, 2]
+    viewBox: [280, 2]
+    points: "0,1 280,1"
+    border: {style: solid, width: 1, color: "$line"}
+  - elementId: bias-text
+    elementType: text
+    bounds: [620, 382, 280, 110]
+    content:
+      fontSize: 11
+      color: "$muted"
+      lineHeight: 1.45
+      text: |
+        <p><strong>Annotation caveat</strong> — hand could be judged for 78/86 shots, and all 78 came back forehand. This is a labeling bias of the MLLM at side-camera distance, not a real playing trait; we report it as a limitation rather than a finding.</p>
+  - elementId: footer
+    elementType: text
+    bounds: [60, 512, 400, 14]
+    content: {fontSize: 9, color: "$muted", wrap: false, text: "Independent Project · Final Defense"}
+  - elementId: pagenum
+    elementType: text
+    bounds: [880, 512, 20, 14]
+    content: {fontSize: 9, color: "$muted", align: [right, top], wrap: false, text: "10"}

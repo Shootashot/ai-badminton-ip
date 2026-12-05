@@ -1,0 +1,86 @@
+pageType: content
+background:
+  type: solid
+  color: "$bg"
+elements:
+  - elementId: kicker
+    elementType: text
+    bounds: [60, 26, 400, 14]
+    content: {style: "$kicker", wrap: false, text: "03 · STARTING POINT"}
+  - elementId: title
+    elementType: text
+    bounds: [60, 44, 820, 34]
+    content:
+      style: "$title"
+      wrap: false
+      text: "Mid-term baseline: usable recall, unsusable precision"
+  - elementId: rule
+    elementType: line
+    bounds: [60, 84, 840, 2]
+    viewBox: [840, 2]
+    points: "0,1 840,1"
+    border: {style: solid, width: 1, color: "$line"}
+  - elementId: num-label
+    elementType: text
+    bounds: [60, 106, 380, 16]
+    content: {fontSize: 11, bold: true, color: "$primary", wrap: false, text: "MID-TERM BASELINE (reported Oct 20)"}
+  - elementId: num-p
+    elementType: text
+    bounds: [60, 140, 126, 90]
+    content:
+      align: [left, top]
+      text: |
+        <p><span style="font-size:34px; color:$ink"><strong>48.8%</strong></span></p>
+        <p style="margin-top:4px"><span style="font-size:11px; color:$muted">Precision</span></p>
+  - elementId: num-r
+    elementType: text
+    bounds: [196, 140, 126, 90]
+    content:
+      align: [left, top]
+      text: |
+        <p><span style="font-size:34px; color:$ink"><strong>66.7%</strong></span></p>
+        <p style="margin-top:4px"><span style="font-size:11px; color:$muted">Recall</span></p>
+  - elementId: num-f1
+    elementType: text
+    bounds: [332, 140, 140, 90]
+    content:
+      align: [left, top]
+      text: |
+        <p><span style="font-size:34px; color:$accent"><strong>0.563</strong></span></p>
+        <p style="margin-top:4px"><span style="font-size:11px; color:$muted">F1</span></p>
+  - elementId: num-note
+    elementType: text
+    bounds: [60, 240, 420, 120]
+    content:
+      style: "$body"
+      text: |
+        <p>Every second detection was wrong. Manual inspection showed <strong>20 of 21 false positives</strong> occurred outside rallies — warm-up swings, serve-ready poses and walk-backs.</p>
+        <p style="margin-top:10px"><span style="color:$muted; font-size:12px">The baseline had a single fused score, one threshold, and no notion of rally structure.</span></p>
+  - elementId: sep
+    elementType: line
+    bounds: [506, 106, 2, 320]
+    viewBox: [2, 320]
+    points: "1,0 1,320"
+    border: {style: solid, width: 2.5, color: "$primary"}
+  - elementId: gap-label
+    elementType: text
+    bounds: [540, 106, 360, 16]
+    content: {fontSize: 11, bold: true, color: "$accent", wrap: false, text: "WHAT THE REBUILD HAD TO FIX"}
+  - elementId: gap-text
+    elementType: text
+    bounds: [540, 134, 360, 300]
+    content:
+      style: "$body"
+      text: |
+        <p><strong>No rally gating</strong> — out-of-rally noise was never separated from in-rally hits.</p>
+        <p style="margin-top:10px"><strong>Single threshold</strong> — audio strength and player motion were fused blindly, so weak-audio hits and quiet noise were inseparable.</p>
+        <p style="margin-top:10px"><strong>No shot semantics</strong> — the pipeline stopped at hit frames; no shot type, stance or hand.</p>
+        <p style="margin-top:10px"><strong>No player-facing output</strong> — no statistics, no review report.</p>
+  - elementId: footer
+    elementType: text
+    bounds: [60, 512, 400, 14]
+    content: {fontSize: 9, color: "$muted", wrap: false, text: "Independent Project · Final Defense"}
+  - elementId: pagenum
+    elementType: text
+    bounds: [880, 512, 20, 14]
+    content: {fontSize: 9, color: "$muted", align: [right, top], wrap: false, text: "04"}

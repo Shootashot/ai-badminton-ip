@@ -1,0 +1,36 @@
+\section{Introduction}\label{sec:intro}
+
+Badminton is one of the most widely played racket sports, yet structured coaching feedback remains a privilege of professional players. Amateur players increasingly record their own games with a phone or camera mounted at the side of the court, but the footage is rarely re-watched: a 7-minute practice session contains hundreds of strokes, and manually scrubbing the video to find one's own shots is tedious and unreliable. A system that can automatically locate hits, segment rallies, describe shot types, and summarize the session would turn this dormant footage into actionable feedback.
+
+This project targets exactly this setting: a \emph{single fixed side-view camera}, an \emph{indoor amateur court}, and \emph{no specialized hardware}. The setting is harder than broadcast analysis in three ways. First, the camera is far from the court, so the shuttlecock occupies only a few pixels and is frequently occluded; learned shuttle trackers of the TrackNet family~\cite{tracknet} are trained on broadcast close-ups and do not transfer directly. Second, between-rally activity---warm-up swings, serve-ready poses, walk-backs, and background people---dominates naive hit detection; our mid-term baseline found that 20 of its 21 false positives occurred outside rallies. Third, the far player is small and blends into background people, making identity-stable tracking unreliable.
+
+The project is organized as a four-module pipeline (M1--M4, Figure~\ref{fig:pipeline}). The mid-term milestone delivered M1--M2 (perception and hit detection); the final phase, guided by the mid-term error analysis, strengthens the detector with dual-threshold filtering and rally gating and extends the system with shot-level semantic annotation (M3) and a player-facing review report (M4). All heavy stages run on a rented RTX~5090 GPU server, while evaluation, labeling aggregation, and reporting run locally.
+
+Our contributions are:
+\begin{enumerate}
+    \item A lightweight, training-free hit-detection pipeline for fixed-camera amateur footage that fuses audio onset strength~\cite{librosa} with YOLOv11 player motion spikes~\cite{yolo11}, requiring no shuttle-tracking model.
+    \item An improved detector that, guided by mid-term error analysis, adds dual-threshold filtering and rally gating, improving F1 from 0.563 to 0.646 and recall from 0.667 to 0.842 on a 38-hit human-verified ground truth.
+    \item An ablation study over the two feature modalities showing that motion is the dominant feature, that audio alone achieves perfect recall but cannot discriminate, and that the dual-threshold operating point provides the best precision at maximal recall.
+    \item An MLLM-based evidence-keyframe annotation workflow that labels all 307 full-court candidates (307/307, zero missing) with shot type, stance, and hand, feeding a five-section Chinese review report whose every claim is replayable via shot IDs.
+\end{enumerate}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.86\textwidth]{figures/fig_pipeline.png}
+    \caption{The four-module pipeline. \textbf{M1}: perception (audio onset strength + YOLOv11 player motion) produces 496 raw hit candidates on the 90\,s dev set. \textbf{M2}: dual-threshold filtering and rally gating (5\,s gap rule). \textbf{M3}: evidence keyframe sheets are pre-labeled by an MLLM (shot type / stance / hand). \textbf{M4}: aggregation, stance-rule attribution, statistics, and the Chinese review report plus a demo overlay clip.}
+    \label{fig:pipeline}
+\end{figure*}
+
+\section{Related Work}\label{sec:related}
+
+\textbf{Shuttle and ball tracking.} TrackNet~\cite{tracknet} pioneered heat-map-based trajectory tracking for tennis and badminton broadcast videos, and later versions improved speed and occlusion robustness. These models require GPU training and close-up footage; in our distant fixed side view the shuttle occupies only a few pixels, so trajectory recovery is unreliable, and we deliberately avoid a learned shuttle model.
+
+\textbf{Badminton video datasets.} VideoBadminton~\cite{videobadminton} collects broadcast match videos with action labels for recognition, and FineBadminton~\cite{finebadminton} provides multi-level fine-grained annotations of professional rallies. Both focus on professional broadcast content; our setting (amateur indoor court, fixed distant camera, noisy environment) is complementary and, to our knowledge, lacks a public benchmark.
+
+\textbf{Player detection and tracking.} General-purpose detectors such as YOLO~\cite{yolo11} and multi-object trackers such as ByteTrack~\cite{bytetrack} provide strong baselines on person detection. We use YOLOv11-nano for per-frame person boxes and derive a motion-spike feature from box displacement; full identity-stable tracking, however, failed on the far player (Section~\ref{sec:limits}), which we report as a limitation.
+
+\textbf{Pose estimation.} BlazePose~\cite{blazepose} and OpenPose~\cite{openpose} provide real-time keypoints on consumer hardware, but at side-camera distance the far player's keypoints are unreliable; we therefore base attribution on coarse stance labels instead of dense pose.
+
+\textbf{Action quality assessment.} Parmar and Morris~\cite{parmar} survey methods for measuring and scoring action quality across sports, which motivates our long-term goal of technique feedback; our current system focuses on detection, structure, and shot inventory rather than scoring.
+
+\textbf{Vision-language models.} General-purpose MLLMs such as Qwen-VL~\cite{qwenvl} and LLaVA~\cite{llava} can classify coarse sport postures from still images without task-specific training. We use MLLM pre-labeling as a scalable substitute for a trained shot classifier: tiled keyframe sheets with watermarked shot IDs are annotated per sheet, and labels are stored per shot ID for downstream statistics (Section~\ref{sec:m3}).

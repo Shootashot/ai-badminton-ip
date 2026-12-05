@@ -1,0 +1,84 @@
+pageType: content
+background:
+  type: solid
+  color: "$bg"
+elements:
+  - elementId: kicker
+    elementType: text
+    bounds: [60, 26, 400, 14]
+    content: {style: "$kicker", wrap: false, text: "05 · EXPERIMENTS"}
+  - elementId: title
+    elementType: text
+    bounds: [60, 44, 820, 34]
+    content:
+      style: "$title"
+      wrap: false
+      text: "Threshold scan: choosing the operating point deliberately"
+  - elementId: rule
+    elementType: line
+    bounds: [60, 84, 840, 2]
+    viewBox: [840, 2]
+    points: "0,1 840,1"
+    border: {style: solid, width: 1, color: "$line"}
+  - elementId: scan-img
+    elementType: image
+    bounds: [60, 100, 560, 307]
+    src: media/fig_threshold.png
+    fit: {mode: contain}
+  - elementId: scan-caption
+    elementType: text
+    bounds: [60, 412, 560, 28]
+    content:
+      fontSize: 9
+      color: "$muted"
+      lineHeight: 1.3
+      text: |
+        <p>Fig. 2 — Precision / recall / F1 over audio threshold τs at τm=10 (88 configurations scanned). The F1 curve peaks at τs=8.0; τs=9.5 balances precision and recall; τs=10.5 maximizes precision.</p>
+  - elementId: op-label
+    elementType: text
+    bounds: [660, 100, 240, 16]
+    content: {fontSize: 11, bold: true, color: "$primary", wrap: false, text: "FOUR OPERATING POINTS"}
+  - elementId: op-table
+    elementType: table
+    bounds: [660, 124, 240, 200]
+    columnWidths: [0.4, 0.2, 0.2, 0.2]
+    rowHeights: [0.2, 0.2, 0.2, 0.2, 0.2]
+    style: "$default"
+    rows:
+      - - {text: "config", fontSize: 10}
+        - {text: "P", fontSize: 10}
+        - {text: "R", fontSize: 10}
+        - {text: "F1", fontSize: 10}
+      - - {text: "recall-first 7.5", fontSize: 10}
+        - {text: ".516", fontSize: 10}
+        - {text: ".842", fontSize: 10}
+        - {text: ".640", fontSize: 10}
+      - - {text: "best F1 8.0", fontSize: 10, bold: true, color: "$accent"}
+        - {text: ".525", fontSize: 10, bold: true, color: "$accent"}
+        - {text: ".842", fontSize: 10, bold: true, color: "$accent"}
+        - {text: ".646", fontSize: 10, bold: true, color: "$accent"}
+      - - {text: "balanced 9.5", fontSize: 10}
+        - {text: ".579", fontSize: 10}
+        - {text: ".579", fontSize: 10}
+        - {text: ".579", fontSize: 10}
+      - - {text: "precision 10.5", fontSize: 10}
+        - {text: ".783", fontSize: 10}
+        - {text: ".474", fontSize: 10}
+        - {text: ".590", fontSize: 10}
+  - elementId: op-note
+    elementType: text
+    bounds: [660, 340, 240, 130]
+    content:
+      fontSize: 12
+      color: "$ink"
+      lineHeight: 1.45
+      text: |
+        <p>The <strong>best-F1 point</strong> (τs=8.0) is used for evaluation; the <strong>balanced point</strong> (τs=9.5) runs the 450 s full-court analysis; the <strong>precision-first point</strong> (τs=10.5) trades recall for a clean demo overlay.</p>
+  - elementId: footer
+    elementType: text
+    bounds: [60, 512, 400, 14]
+    content: {fontSize: 9, color: "$muted", wrap: false, text: "Independent Project · Final Defense"}
+  - elementId: pagenum
+    elementType: text
+    bounds: [880, 512, 20, 14]
+    content: {fontSize: 9, color: "$muted", align: [right, top], wrap: false, text: "06"}

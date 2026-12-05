@@ -1,0 +1,113 @@
+pageType: content
+background:
+  type: solid
+  color: "$bg"
+elements:
+  - elementId: kicker
+    elementType: text
+    bounds: [60, 26, 400, 14]
+    content: {style: "$kicker", wrap: false, text: "04 · METHOD"}
+  - elementId: title
+    elementType: text
+    bounds: [60, 44, 820, 34]
+    content:
+      style: "$title"
+      wrap: false
+      text: "Two mechanisms: dual thresholds, then rally gating"
+  - elementId: rule
+    elementType: line
+    bounds: [60, 84, 840, 2]
+    viewBox: [840, 2]
+    points: "0,1 840,1"
+    border: {style: solid, width: 1, color: "$line"}
+  - elementId: m1-label
+    elementType: text
+    bounds: [60, 108, 420, 16]
+    content: {fontSize: 11, bold: true, color: "$primary", wrap: false, text: "MECHANISM I — DUAL THRESHOLDS τs / τm"}
+  - elementId: m1-text
+    elementType: text
+    bounds: [60, 134, 420, 200]
+    content:
+      fontSize: 13
+      color: "$ink"
+      lineHeight: 1.35
+      text: |
+        <p>Each candidate frame carries two independent features: <strong>audio impact strength</strong> (τs) and <strong>player-motion spike</strong> (τm).</p>
+        <p style="margin-top:8px">A candidate is kept only if <strong>both</strong> features clear their threshold — weak-audio smashes and quiet warm-up swings no longer pass together.</p>
+        <p style="margin-top:8px"><span style="color:$muted; font-size:12px">88 (τs, τm) combinations scanned on the 90 s dev set; the operating point is a deliberate choice, not an accident.</span></p>
+  - elementId: m2-label
+    elementType: text
+    bounds: [60, 350, 420, 16]
+    content: {fontSize: 11, bold: true, color: "$primary", wrap: false, text: "MECHANISM II — RALLY GATING (5 s GAP RULE)"}
+  - elementId: m2-text
+    elementType: text
+    bounds: [60, 374, 420, 110]
+    content:
+      fontSize: 13
+      color: "$ink"
+      lineHeight: 1.35
+      text: |
+        <p>Consecutive hits separated by <strong>more than 5 s</strong> start a new rally segment; gaps inside a rally are short, breaks between rallies are long.</p>
+        <p style="margin-top:8px">This indexes rallies (R001–R013 on the full video) and exposes exactly the out-of-rally noise that dominated the mid-term error profile.</p>
+  - elementId: sep
+    elementType: line
+    bounds: [506, 108, 2, 350]
+    viewBox: [2, 350]
+    points: "1,0 1,350"
+    border: {style: solid, width: 2.5, color: "$primary"}
+  - elementId: flow-label
+    elementType: text
+    bounds: [540, 108, 360, 16]
+    content: {fontSize: 11, bold: true, color: "$accent", wrap: false, text: "CANDIDATE FLOW ON THE 90 s DEV SET"}
+  - elementId: flow-n1
+    elementType: text
+    bounds: [540, 140, 360, 60]
+    content:
+      align: [left, top]
+      text: |
+        <p><span style="font-size:26px; color:$ink"><strong>496</strong></span><span style="font-size:12px; color:$muted">  raw candidates (hit_features.jsonl)</span></p>
+  - elementId: arrow1
+    elementType: line
+    bounds: [556, 200, 12, 26]
+    viewBox: [12, 26]
+    points: "6,0 6,26"
+    arrow: [null, stealth]
+    border: {style: solid, width: 1.5, color: "$muted"}
+  - elementId: flow-n2
+    elementType: text
+    bounds: [540, 232, 360, 60]
+    content:
+      align: [left, top]
+      text: |
+        <p><span style="font-size:26px; color:$ink"><strong>61</strong></span><span style="font-size:12px; color:$muted">  after dual thresholds (best-F1 point τs=8, τm=10)</span></p>
+  - elementId: arrow2
+    elementType: line
+    bounds: [556, 292, 12, 26]
+    viewBox: [12, 26]
+    points: "6,0 6,26"
+    arrow: [null, stealth]
+    border: {style: solid, width: 1.5, color: "$muted"}
+  - elementId: flow-n3
+    elementType: text
+    bounds: [540, 324, 360, 60]
+    content:
+      align: [left, top]
+      text: |
+        <p><span style="font-size:26px; color:$primary"><strong>32 / 38</strong></span><span style="font-size:12px; color:$muted">  true hits recovered — 29 remaining FPs sit mostly in out-of-rally segments</span></p>
+  - elementId: flow-note
+    elementType: text
+    bounds: [540, 398, 360, 60]
+    content:
+      fontSize: 12
+      color: "$muted"
+      lineHeight: 1.4
+      text: |
+        <p>Ground truth: 38 human-verified hits; tolerance ±12 frames, matching the mid-term protocol.</p>
+  - elementId: footer
+    elementType: text
+    bounds: [60, 512, 400, 14]
+    content: {fontSize: 9, color: "$muted", wrap: false, text: "Independent Project · Final Defense"}
+  - elementId: pagenum
+    elementType: text
+    bounds: [880, 512, 20, 14]
+    content: {fontSize: 9, color: "$muted", align: [right, top], wrap: false, text: "05"}

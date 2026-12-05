@@ -1,0 +1,57 @@
+version: v2
+title: Badminton Video Understanding for Amateur Game Review — Final Defense
+size: [960, 540]
+theme:
+  colors:
+    bg: "#F6F3EC"
+    ink: "#23272E"
+    primary: "#2E5947"
+    accent: "#C4703A"
+    muted: "#7B766C"
+    line: "#D8D2C4"
+    white: "#FFFFFF"
+  textStyles:
+    title:
+      fontSize: 26
+      color: "$ink"
+      bold: true
+    kicker:
+      fontSize: 10
+      color: "$primary"
+      bold: true
+      letterSpacing: 2
+    body:
+      fontSize: 14
+      color: "$ink"
+      lineHeight: 1.4
+    small:
+      fontSize: 10
+      color: "$muted"
+      lineHeight: 1.3
+  tableStyles:
+    default:
+      cellStyle:
+        fontSize: 12
+        color: "$ink"
+        border: null
+        align: [center, middle]
+      firstRowStyle:
+        bold: true
+        color: "$primary"
+        border: [null, null, {style: solid, width: 1.5, color: "$primary"}, null]
+      bodyStyles:
+        - {border: [null, null, {style: solid, width: 0.75, color: "$line"}, null]}
+pages:
+  - pages/01_cover.page
+  - pages/02_problem.page
+  - pages/03_pipeline.page
+  - pages/04_baseline.page
+  - pages/05_method.page
+  - pages/06_scan.page
+  - pages/07_results.page
+  - pages/08_annotation.page
+  - pages/09_fullcourt.page
+  - pages/10_profile.page
+  - pages/11_review.page
+  - pages/12_limits.page
+  - pages/13_closing.page

@@ -1,0 +1,48 @@
+\section{Method}\label{sec:method}
+
+\subsection{M1: Perception and Candidate Generation}\label{sec:m1}
+
+\textbf{Audio evidence.} A shuttle hit produces a short, loud impulse. We compute an onset envelope from the audio track with librosa~\cite{librosa} and take local maxima as hit-candidate times. Each candidate carries a \emph{strength} feature $s(t)$, the onset-envelope peak normalized by the local noise floor.
+
+\textbf{Visual evidence.} YOLOv11-nano~\cite{yolo11} detects persons in every frame; the two largest boxes approximate the two players. For each candidate time $t$ we measure the maximum bounding-box-center displacement of the tracked players inside a $\pm 0.3$\,s window, which captures the swing-and-recovery movement of the hitter. This \emph{motion spike} $m(t)$ complements the audio feature: it is independent of microphone quality and court acoustics.
+
+The fusion of the two streams yields 496 raw candidates on the 90\,s development segment. A candidate is kept only if \emph{both} features clear their thresholds:
+\begin{equation}\label{eq:dual}
+    \text{keep}(t) \iff s(t) \ge \tau_s \;\wedge\; m(t) \ge \tau_m .
+\end{equation}
+The conjunction removes two noise families that a single fused score cannot separate: quiet hits in loud surroundings and visually busy frames with no impact sound.
+
+\subsection{M2: Rally Gating}\label{sec:m2}
+
+Mid-term analysis showed that out-of-rally noise dominates the error profile (20 of 21 false positives). The pipeline therefore segments rallies explicitly: consecutive kept hits separated by more than 5\,s start a new rally segment, since intra-rally gaps are short (a rally exchanges a shot roughly every second) while inter-rally breaks are long. This rule indexes rallies (R001--R013 on the full video) and exposes out-of-rally segments as first-class artifacts rather than silently mixing their hits into the evaluation.
+
+\subsection{M3: MLLM Evidence-Keyframe Annotation}\label{sec:m3}
+
+For every kept candidate we extract three frames ($t{-}0.2$\,s, $t$, $t{+}0.2$\,s) and tile eight candidates into one contact sheet with a watermarked shot ID and timestamp. Each sheet is inspected by an MLLM~\cite{qwenvl} and annotated with \emph{shot type} (overhead attack, overhead clear, net, low defense, serve-or-ready, transition-or-reset), \emph{stance} (active, passive, transition), and \emph{hand} (forehand, backhand). Labels are stored per shot ID; twelve batches cover all 307 full-court candidates with zero missing and zero duplicates after merging (Figure~\ref{fig:kf}).
+
+\textbf{Stance-rule attribution.} We initially implemented a motion-based ownership rule (the player with larger box displacement owns the hit), but measurements showed the far player's small box jitters among background people, accumulating thousands of pixels of spurious displacement---the rule degenerated to assigning 277 of 307 hits to one side, and one rally (R004) to 38 consecutive same-side hits, which is impossible in singles. We therefore attribute by a visually grounded stance rule: if the near player shows an active hitting posture on the keyframes, the shot is attributed to the near player; otherwise it is counted as a far-player stroke or a noise event. This rule is honest about its coverage (Section~\ref{sec:limits}) but is verifiable per shot.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/kf_attack.jpg}\\[2pt]
+    \includegraphics[width=\columnwidth]{figures/kf_defense.jpg}
+    \caption{Evidence keyframe sheets annotated by the MLLM. Top: R011\_S031 labeled \emph{overhead\_attack}---jumping overhead swing ($t{\approx}404$\,s). Bottom: R007\_S020 labeled \emph{defense\_low}---full-stretch low lunge ($t{\approx}197$\,s).}
+    \label{fig:kf}
+\end{figure}
+
+\subsection{M4: Statistics, Attribution and Review Generation}\label{sec:m4}
+
+M4 aggregates shot-type, stance, and hand distributions, computes per-rally summaries (length, duration, tempo), and emits a five-section Chinese review report: global summary, key issues, typical rallies, improvement advice, and an appendix with the evidence chain (shot ID $\rightarrow$ keyframe $\rightarrow$ video timestamp). A demo overlay clip (demo\_90s.mp4) renders detections on the original footage at the precision-first operating point for clean visuals.
+
+\section{System Architecture}\label{sec:arch}
+
+The system is organized as a chain of small, auditable artifacts rather than a monolithic program, so every stage can be re-run independently after failures:
+\begin{itemize}
+    \item \texttt{detections.json} --- per-frame YOLO boxes (cached once per video);
+    \item \texttt{hit\_features.jsonl} --- 496 raw candidates with strength and motion spike;
+    \item \texttt{hits\_assigned.jsonl} / \texttt{rallies.json} --- thresholded hits with rally IDs and ownership;
+    \item \texttt{keyframes/} --- 39 contact sheets, 8 shots each, with watermarked shot IDs;
+    \item \texttt{labels\_batch*.json} --- 12 MLLM annotation batches, merged into \texttt{shots\_labeled.jsonl} (307/307 matched, zero missing);
+    \item \texttt{stats\_summary.md}, \texttt{review\_report.md} (Chinese draft), \texttt{demo\_90s.mp4} --- statistics, the Chinese review report and an annotated demo clip.
+\end{itemize}
+All heavy stages run on a rented RTX~5090 server; labeling and aggregation run locally. The complete evidence chain (shot ID $\rightarrow$ keyframe $\rightarrow$ video timestamp) makes every number in the review report verifiable by replay.

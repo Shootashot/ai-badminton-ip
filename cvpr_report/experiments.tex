@@ -1,0 +1,111 @@
+\section{Experiments}\label{sec:exp}
+
+\subsection{Setup}\label{sec:setup}
+
+\textbf{Data.} A 450\,s indoor singles-practice video (59.96\,fps, fixed side camera) plus its first-90\,s preview used as the dev/test split. \textbf{Ground truth.} 38 hits on the 90\,s preview, finalized by human verification of every candidate keyframe; evaluation tolerance $\pm$12 frames ($\approx{\pm}0.2$\,s), matching the mid-term protocol. \textbf{Tuning protocol.} Thresholds are tuned on the 90\,s dev segment; the 450\,s run uses the balanced operating point ($\tau_s{=}9.5$, $\tau_m{=}10$) and is \emph{not} used for tuning. All evaluation is computed from cached features, so the full scan is reproducible in seconds.
+
+\subsection{Detection Results}\label{sec:det}
+
+\begin{table}[t]
+    \centering
+    \caption{Detection performance on the 38-hit ground truth ($\pm$12-frame tolerance). The mid-term baseline is the result reported at the mid-term defense.}
+    \label{tab:det}
+    \footnotesize
+    \begin{tabular}{@{}lccccc@{}}
+        \toprule
+        configuration & $\tau_s$ / $\tau_m$ & P & R & F1 & det \\
+        \midrule
+        mid-term baseline & fused & 0.488 & 0.667 & 0.563 & --- \\
+        \midrule
+        v3 recall-first & 7.5 / 10 & 0.516 & 0.842 & 0.640 & 62 \\
+        \textbf{v3 best F1} & \textbf{8.0 / 10} & \textbf{0.525} & \textbf{0.842} & \textbf{0.646} & \textbf{61} \\
+        v3 balanced & 9.5 / 10 & 0.579 & 0.579 & 0.579 & 38 \\
+        v3 precision-first & 10.5 / 10 & 0.783 & 0.474 & 0.590 & 23 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Table~\ref{tab:det} compares the improved pipeline with the mid-term baseline. The best operating point reaches F1${=}$0.646 (+0.083 over baseline), with recall rising from 0.667 to 0.842: dual thresholds (Eq.~\eqref{eq:dual}) and rally gating remove exactly the out-of-rally false positives that dominated the mid-term error profile. The precision-first point (P${=}$0.783) trades recall for clean output and is suitable for the demo video overlay. Figure~\ref{fig:scan} shows the full threshold scan at $\tau_m{=}10$.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/fig_threshold.png}
+    \caption{Precision / recall / F1 over the audio threshold $\tau_s$ at $\tau_m{=}10$ (88 configurations scanned). The F1 curve peaks at $\tau_s{=}8.0$; $\tau_s{=}9.5$ balances precision and recall; $\tau_s{=}10.5$ maximizes precision.}
+    \label{fig:scan}
+\end{figure}
+
+\subsection{Ablation: Feature Modalities}\label{sec:ablation}
+
+\begin{table}[t]
+    \centering
+    \caption{Ablation over the two feature modalities on the 38-hit ground truth. Audio alone achieves perfect recall but cannot discriminate; motion alone is a strong predictor; the dual operating point maximizes recall at the best precision among recall-comparable settings.}
+    \label{tab:ablation}
+    \footnotesize
+    \begin{tabular}{@{}lccccc@{}}
+        \toprule
+        configuration & threshold & P & R & F1 & FN \\
+        \midrule
+        audio-only & $\tau_s{=}5.0$ & 0.458 & \textbf{1.000} & 0.628 & \textbf{0} \\
+        audio-only & $\tau_s{=}8.0$ & 0.463 & 0.974 & 0.627 & 1 \\
+        \midrule
+        motion-only & $\tau_m{=}10$ & 0.516 & 0.842 & 0.640 & 6 \\
+        motion-only (peak) & $\tau_m{=}14$ & \textbf{0.556} & 0.789 & \textbf{0.652} & 8 \\
+        \midrule
+        \textbf{dual (chosen)} & \textbf{8.0 / 10} & 0.525 & \textbf{0.842} & 0.646 & \textbf{6} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Table~\ref{tab:ablation} isolates each modality. Three findings. (1)~\emph{Audio alone cannot discriminate}: at its best point it detects 83 candidates of which 45 are false positives (P${=}$0.458), yet it recovers \emph{all} 38 hits---audio is an excellent recall feature but a poor precision feature. (2)~\emph{Motion is the dominant feature}: motion-only peaks at F1${=}$0.652 ($\tau_m{=}14$), marginally above the dual operating point. (3)~The dual point is the best \emph{recall-maximizing} setting: at identical recall 0.842, adding the audio constraint $\tau_s{=}8$ raises precision from 0.516 (motion-only $\tau_m{=}10$) to 0.525, removing one false positive at no recall cost, and misses 6 hits instead of 8 at the motion-only peak. For downstream MLLM annotation, recall coverage matters more than the third-decimal F1, since false positives are filtered visually during labeling, while missed hits are unrecoverable. We therefore keep the dual-threshold design and report the motion-only peak honestly as a simpler alternative that sacrifices recall.
+
+\subsection{Threshold Landscape}\label{sec:landscape}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/fig_heatmap.png}
+    \caption{F1 landscape over the $(\tau_s, \tau_m)$ grid (88 configurations). The optimum $(8.0, 10)$ lies on a broad plateau, indicating the operating point is robust rather than a knife-edge artifact.}
+    \label{fig:heatmap}
+\end{figure}
+
+Figure~\ref{fig:heatmap} shows that F1 varies smoothly over the grid and that the best point sits on a broad plateau ($\tau_s \in [7.5, 9]$), so the operating point is not sensitive to small threshold perturbations. Precision is essentially monotone in $\tau_s$ (the audio axis), while recall is controlled mainly by $\tau_m$ (the motion axis)---the two thresholds are nearly orthogonal in their effect, which makes the dual design easy to tune by hand.
+
+\subsection{Error Analysis}\label{sec:error}
+
+\begin{table}[t]
+    \centering
+    \caption{MLLM label breakdown of the 221 non-active candidates on the full video (noise analysis). Out-of-rally noise is dominated by transitions and ready poses, not by real strokes.}
+    \label{tab:noise}
+    \small
+    \begin{tabular}{@{}lcc@{}}
+        \toprule
+        MLLM label & count & share \\
+        \midrule
+        transition\_or\_reset & 120 & 54.3\% \\
+        serve\_or\_ready & 52 & 23.5\% \\
+        defense\_low & 20 & 9.0\% \\
+        unknown & 17 & 7.7\% \\
+        net & 11 & 5.0\% \\
+        overhead\_clear & 1 & 0.5\% \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+On the 90\,s dev set the best operating point leaves 29 false positives and 6 false negatives (det${=}$61, TP${=}$32). The MLLM breakdown of non-active candidates on the full video (Table~\ref{tab:noise}) shows that 77.8\% of the noise is \emph{not} real strokes at all---it consists of between-rally transitions, resets and ready poses---which confirms the mid-term diagnosis that out-of-rally structure, rather than stroke confusion, is the dominant error source. The remaining 14.5\% (defense\_low, net, overhead\_clear) are genuine strokes by the far player or short touches that the detector cannot distinguish from the near player's hits without stable player identity. Audio intensity analysis agrees: the near player's active strokes have median strength 12.5 versus 11.8 for other candidates, a difference too small to threshold alone, consistent with the ablation finding that audio is a weak precision feature.
+
+\subsection{Full-Court Results}\label{sec:fullcourt}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/fig_rally.png}
+    \caption{Candidate hits (grey) and the near player's active strokes (blue) per rally segment at the balanced operating point ($\tau_s{=}9.5$, $\tau_m{=}10$). R010 is the longest exchange (70 candidates, 83.3\,s); R011 contains the most active strokes (23).}
+    \label{fig:rally}
+\end{figure}
+
+Applying the balanced operating point to the full 450\,s video yields 307 candidates in 13 rally segments (Figure~\ref{fig:rally}), spanning 14.3\,s to 447.6\,s (7.2\,min of play). Segments range from 2 to 70 candidates (mean 23.6); tempo averages 42.5 candidates/min, with the near player's active strokes at 11.9/min. The MLLM labels all 307 candidates; the stance rule attributes 86 (28.0\%) as the near player's active strokes. Figure~\ref{fig:shotdist} shows the resulting shot profile: low defense dominates at 42 shots (48.8\%), while overhead attack (14) and overhead clear (15) together account for only 33.7\%. Attack clusters late in the session: R010 (17 active strokes in 83\,s) and R011 (23 in 42\,s) are the longest and most intense rallies. M4 turns these numbers into the five-section Chinese review report (Section~\ref{sec:m4}).
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/fig_shotdist.png}
+    \caption{Shot-type distribution of the near player's 86 active strokes (MLLM labels on evidence keyframes). Low defense dominates (42 shots, 48.8\%).}
+    \label{fig:shotdist}
+\end{figure}

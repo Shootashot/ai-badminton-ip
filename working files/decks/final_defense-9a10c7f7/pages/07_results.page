@@ -1,0 +1,81 @@
+pageType: content
+background:
+  type: solid
+  color: "$bg"
+elements:
+  - elementId: kicker
+    elementType: text
+    bounds: [60, 26, 400, 14]
+    content: {style: "$kicker", wrap: false, text: "05 · EXPERIMENTS"}
+  - elementId: title
+    elementType: text
+    bounds: [60, 44, 820, 34]
+    content:
+      style: "$title"
+      wrap: false
+      text: "Result: F1 0.563 → 0.646, recall 0.667 → 0.842"
+  - elementId: rule
+    elementType: line
+    bounds: [60, 84, 840, 2]
+    viewBox: [840, 2]
+    points: "0,1 840,1"
+    border: {style: solid, width: 1, color: "$line"}
+  - elementId: chart
+    elementType: chart
+    bounds: [60, 104, 520, 330]
+    data:
+      cols: [metric, midterm, final]
+      rows:
+        - [Precision, 0.488, 0.525]
+        - [Recall, 0.667, 0.842]
+        - [F1, 0.563, 0.646]
+    series:
+      - type: bar
+        encode: {x: metric, y: midterm}
+        name: Mid-term baseline
+        fill: "#B9B2A4"
+      - type: bar
+        encode: {x: metric, y: final}
+        name: Final (best F1)
+        fill: "$primary"
+    barGap: 0.15
+    categoryGap: 0.35
+    yAxis:
+      min: 0
+      max: 1
+      label: {numberFormat: "0.0"}
+      gridLine: {style: solid, color: "#E3DDCF"}
+    legend: {position: bottom, fontSize: 11}
+    dataLabels: {show: true, content: value, numberFormat: "0.000", fontSize: 10}
+  - elementId: res-label
+    elementType: text
+    bounds: [620, 104, 280, 16]
+    content: {fontSize: 11, bold: true, color: "$primary", wrap: false, text: "WHAT CHANGED"}
+  - elementId: res-text
+    elementType: text
+    bounds: [620, 130, 280, 235]
+    content:
+      fontSize: 13
+      color: "$ink"
+      lineHeight: 1.35
+      text: |
+        <p><strong>+0.083 F1</strong> over the mid-term baseline on the identical 38-hit ground truth and tolerance protocol.</p>
+        <p style="margin-top:8px">Recall rises to <strong>0.842</strong> (32 of 38 hits recovered) while precision still improves to 0.525.</p>
+        <p style="margin-top:8px">The remaining 29 false positives are mostly <strong>out-of-rally events</strong>, now localized by rally gating.</p>
+  - elementId: res-note
+    elementType: text
+    bounds: [620, 398, 280, 90]
+    content:
+      fontSize: 12
+      color: "$muted"
+      lineHeight: 1.45
+      text: |
+        <p>det=61 · TP=32 · FP=29 · FN=6 at τs=8.0 / τm=10. The full 88-configuration scan is reported in the written report (Table 1).</p>
+  - elementId: footer
+    elementType: text
+    bounds: [60, 512, 400, 14]
+    content: {fontSize: 9, color: "$muted", wrap: false, text: "Independent Project · Final Defense"}
+  - elementId: pagenum
+    elementType: text
+    bounds: [880, 512, 20, 14]
+    content: {fontSize: 9, color: "$muted", align: [right, top], wrap: false, text: "07"}

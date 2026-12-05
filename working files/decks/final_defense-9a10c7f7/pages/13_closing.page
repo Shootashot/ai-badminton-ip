@@ -1,0 +1,44 @@
+pageType: final
+background:
+  type: solid
+  color: "$primary"
+elements:
+  - elementId: kicker
+    elementType: text
+    bounds: [60, 60, 400, 16]
+    content: {fontSize: 10, bold: true, color: "#FFFFFFB3", letterSpacing: 2, wrap: false, text: "CONCLUSION"}
+  - elementId: title
+    elementType: text
+    bounds: [60, 86, 840, 44]
+    content:
+      fontSize: 30
+      bold: true
+      color: "$white"
+      wrap: false
+      text: The pipeline works — and its output is verifiable
+  - elementId: contribs
+    elementType: text
+    bounds: [60, 160, 760, 220]
+    content:
+      fontSize: 14
+      color: "#FFFFFFE6"
+      lineHeight: 1.5
+      text: |
+        <p><strong>1 ·</strong> Built the full M1–M4 pipeline and measured it end to end on the mid-term protocol.</p>
+        <p style="margin-top:10px"><strong>2 ·</strong> Dual thresholds plus rally gating lift F1 from 0.563 to <strong>0.646</strong> and recall from 0.667 to <strong>0.842</strong> on identical ground truth.</p>
+        <p style="margin-top:10px"><strong>3 ·</strong> MLLM keyframe annotation scales to the whole video: <strong>307/307</strong> shots labeled with type, stance and hand.</p>
+        <p style="margin-top:10px"><strong>4 ·</strong> A five-section Chinese review report turns the labels into player-facing feedback, every claim replayable via shot IDs.</p>
+  - elementId: q-rule
+    elementType: line
+    bounds: [60, 410, 840, 2]
+    viewBox: [840, 2]
+    points: "0,1 840,1"
+    border: {style: solid, width: 1, color: "#FFFFFF66"}
+  - elementId: questions
+    elementType: text
+    bounds: [60, 436, 840, 60]
+    content:
+      align: [left, top]
+      text: |
+        <p><span style="font-size:26px; color:$white"><strong>Questions</strong></span></p>
+        <p style="margin-top:8px"><span style="font-size:12px; color:#FFFFFFB3">ZHENG Yige · MSBD6910 Independent Project · December 2026</span></p>
